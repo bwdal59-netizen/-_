@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>دارك - عقارات سوريا للإيجار | حلب • دمشق • الرقة</title>
+
+    <!-- PWA Meta Tags for Mobile Installation (Android & iOS) -->
+    <meta name="theme-color" content="#0f766e">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="دارك للعقارات">
+    <meta name="application-name" content="دارك للعقارات">
+    <meta name="description" content="منصة دارك لإيجار البيوت والشقق والمحلات التجارية وغرف الطلاب في حلب ودمشق والرقة">
+    <!-- Dynamic Manifest & Apple Touch Icon placeholders (populated via JS) -->
+    <link rel="manifest" id="pwa-manifest-link">
+    <link rel="apple-touch-icon" id="pwa-apple-icon">
+    <link rel="icon" type="image/svg+xml" id="pwa-favicon">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                            950: '#022c22',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        /* Smooth custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #047857;
+        }
+    </style>
+</head>
+<body class="font-cairo bg-slate-50 text-slate-900 min-h-screen flex flex-col pb-20 lg:pb-0">
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+                <!-- Brand Logo -->
+                <a href="#" onclick="resetAndShowAll(); return false;" class="flex items-center gap-2.5 shrink-0">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-brand-800 to-brand-600 text-white flex items-center justify-center shadow-md shadow-brand-700/20">
+                        <i class="fa-solid fa-house-chimney text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="block text-lg sm:text-xl font-black text-brand-900 leading-none">دارك</span>
+                        <span class="block text-[11px] font-semibold text-slate-500 mt-0.5">عقارات سوريا للإيجار</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-1">
+                    <button onclick="setNavFilter('all')" id="nav-all" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-bold text-brand-800 bg-brand-50 transition">
+                        الكل (27)
+                    </button>
+                    <button onclick="setNavFilter('house')" id="nav-house" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-brand-800 transition">
+                        <i class="fa-solid fa-building ml-1 text-xs"></i>شقق وبيوت
+                    </button>
+                    <button onclick="setNavFilter('studio')" id="nav-studio" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-indigo-700 transition">
+                        <i class="fa-solid fa-graduation-cap ml-1 text-xs"></i>غرف طلاب / عمل
+                    </button>
+                    <button onclick="setNavFilter('shop')" id="nav-shop" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-amber-700 transition">
+                        <i class="fa-solid fa-store ml-1 text-xs"></i>محلات تجارية
+                    </button>
+                    <button onclick="setNavFilter('favorites')" id="nav-favorites" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-rose-50 hover:text-rose-600 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-heart text-rose-500 text-xs"></i>
+                        <span>المفضلة</span>
+                        <span id="fav-count-badge" class="bg-rose-100 text-rose-700 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                    </button>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-2">
+                    <!-- Install App Button (PWA) -->
+                    <button onclick="handleInstallClick()" id="install-app-btn" title="تثبيت التطبيق على الجوال" class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition">
+                        <i class="fa-solid fa-download"></i>
+                        <span class="hidden sm:inline">تثبيت التطبيق</span>
+                        <span class="sm:hidden">تثبيت</span>
+                    </button>
+                    <!-- Currency Toggle -->
+                    <button onclick="toggleCurrency()" id="currency-btn" title="تبديل العملة" class="px-2.5 sm:px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition border border-slate-200">
+                        <i class="fa-solid fa-money-bill-transfer text-brand-700"></i>
+                        <span id="currency-label">USD ($)</span>
+                    </button>
+                    <!-- Payment Period Toggle (2 Months Default) -->
+                    <button onclick="togglePaymentPeriod()" id="period-btn" title="تبديل مدة الدفع" class="px-2.5 sm:px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition border border-amber-200">
+                        <i class="fa-solid fa-calendar-check text-amber-600"></i>
+                        <span id="period-label">دفع شهرين</span>
+                    </button>
+                    <!-- Add Property Button -->
+                    <button onclick="openAddModal()" class="hidden sm:flex px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold items-center gap-1.5 shadow-sm shadow-brand-700/30 transition">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>أضف عقارك</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Tabs -->
+            <div class="flex lg:hidden items-center gap-1.5 border-t border-slate-100 py-2 overflow-x-auto">
+                <button onclick="setNavFilter('all')" id="mnav-all" class="mnav-btn shrink-0 py-1.5 px-3 rounded-lg text-xs font-bold text-brand-800 bg-brand-50">الكل</button>
+                <button onclick="setNavFilter('house')" id="mnav-house" class="mnav-btn shrink-0 py-1.5 px-3 rounded-lg text-xs font-semibold text-slate-600 bg-slate-50">شقق وبيوت</button>
+                <button onclick="setNavFilter('studio')" id="mnav-studio" class="mnav-btn shrink-0 py-1.5 px-3 rounded-lg text-xs font-semibold text-slate-600 bg-slate-50">غرف طلاب / عمل</button>
+                <button onclick="setNavFilter('shop')" id="mnav-shop" class="mnav-btn shrink-0 py-1.5 px-3 rounded-lg text-xs font-semibold text-slate-600 bg-slate-50">محلات تجارية</button>
+                <button onclick="setNavFilter('favorites')" id="mnav-favorites" class="mnav-btn shrink-0 py-1.5 px-3 rounded-lg text-xs font-semibold text-slate-600 bg-slate-50 flex items-center gap-1">
+                    <i class="fa-solid fa-heart text-rose-500 text-[10px]"></i>
+                    المفضلة <span id="mfav-count-badge" class="bg-rose-100 text-rose-700 text-[10px] font-bold px-1.5 rounded-full">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section & Search Filters -->
+    <section class="relative bg-gradient-to-bl from-brand-950 via-brand-900 to-brand-800 text-white py-10 sm:py-14 overflow-hidden">
+        <!-- Subtle Background Decorations -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-white blur-3xl"></div>
+            <div class="absolute bottom-0 right-1/4 w-96 h-40 rounded-full bg-emerald-300 blur-3xl"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-8">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur border border-white/20 text-emerald-100 text-xs font-bold mb-4">
+                    <i class="fa-solid fa-location-dot text-emerald-300"></i>
+                    <span>حلب • دمشق • الرقة — الدفع لشهرين • حجز واتساب: 0934540377</span>
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-black leading-tight tracking-tight">
+                    اعثر على سكنك المثالي أو محلك التجاري في سوريا بكل سهولة
+                </h1>
+                <p class="mt-3 text-sm sm:text-base text-emerald-100/90 leading-relaxed">
+                    شقق عائلية، بيوت، محلات تجارية، و15 غرفة/استوديو اقتصادية مخصصة للطلاب والعمل مع إمكانية الحجز الفوري عبر الواتساب.
+                </p>
+            </div>
+
+            <!-- Search & Filter Box -->
+            <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-2xl shadow-brand-950/30 text-slate-900">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                    <!-- Search Input -->
+                    <div class="md:col-span-5 relative">
+                        <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input
+                            type="text"
+                            id="search-input"
+                            oninput="applyFilters()"
+                            placeholder="ابحث بالحي، العنوان، أو المميزات (مثال: جامعة، طاقة شمسية)..."
+                            class="w-full h-12 pr-10 pl-4 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-600 focus:bg-white outline-none text-sm font-semibold text-slate-800 placeholder:text-slate-400 transition"
+                        >
+                    </div>
+                    <!-- City Filter -->
+                    <div class="md:col-span-3 relative">
+                        <i class="fa-solid fa-city absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"></i>
+                        <select id="city-filter" onchange="applyFilters()" class="w-full h-12 pr-10 pl-4 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-600 focus:bg-white outline-none text-sm font-bold text-slate-700 cursor-pointer appearance-none">
+                            <option value="all">جميع المدن (حلب، دمشق، الرقة)</option>
+                            <option value="حلب">حلب</option>
+                            <option value="دمشق">دمشق</option>
+                            <option value="الرقة">الرقة</option>
+                        </select>
+                    </div>
+                    <!-- Type Filter -->
+                    <div class="md:col-span-4 relative">
+                        <i class="fa-solid fa-layer-group absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"></i>
+                        <select id="type-filter" onchange="syncNavFromSelect(); applyFilters();" class="w-full h-12 pr-10 pl-4 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-600 focus:bg-white outline-none text-sm font-bold text-slate-700 cursor-pointer appearance-none">
+                            <option value="all">جميع الأنواع (شقق، غرف طلاب، محلات)</option>
+                            <option value="house">شقق وبيوت عائلية</option>
+                            <option value="studio">غرف طلاب / عمل (استوديو)</option>
+                            <option value="shop">محلات تجارية</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Listings Section -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        <!-- Section Header & Quick Stats -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+                <h2 id="section-title" class="text-xl sm:text-2xl font-black text-slate-900">أحدث العقارات المتاحة للإيجار</h2>
+                <p id="results-count" class="text-xs sm:text-sm font-semibold text-slate-500 mt-0.5">جاري التحميل...</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+                <span class="bg-white border border-slate-200 text-slate-700 px-3 py-1.5 rounded-xl">
+                    حلب: <span id="stat-aleppo" class="text-brand-700">0</span>
+                </span>
+                <span class="bg-white border border-slate-200 text-slate-700 px-3 py-1.5 rounded-xl">
+                    دمشق: <span id="stat-damascus" class="text-brand-700">0</span>
+                </span>
+                <span class="bg-white border border-slate-200 text-slate-700 px-3 py-1.5 rounded-xl">
+                    الرقة: <span id="stat-raqqa" class="text-brand-700">0</span>
+                </span>
+                <button id="reset-filters-btn" onclick="resetFilters()" class="hidden items-center gap-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 px-3 py-1.5 rounded-xl border border-rose-200 transition">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    <span>إعادة ضبط</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Listings Grid -->
+        <div id="listings-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Populated dynamically -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-dashed border-slate-300 mt-4">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center text-2xl mb-3">
+                <i class="fa-solid fa-house-circle-xmark"></i>
+            </div>
+            <h3 class="text-lg font-black text-slate-800">لا توجد عقارات مطابقة لبحثك</h3>
+            <p class="text-sm text-slate-500 mt-1 mb-4">جرّب تغيير المدينة أو النوع أو إعادة ضبط الفلاتر.</p>
+            <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold transition">
+                عرض جميع العقارات
+            </button>
+        </div>
+    </main>
+
+    <!-- Floating WhatsApp Button (Desktop & Tablet) -->
+    <a
+        href="https://wa.me/963934540377?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D9%86%D8%B5%D8%A9%20%D8%AF%D8%A7%D8%B1%D9%83%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%B9%D9%82%D8%A7%D8%B1%20%D9%84%D9%84%D8%A5%D9%8A%D8%AC%D8%A7%D8%B1"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="تواصل معنا للحجز عبر واتساب 0934540377"
+        class="hidden lg:flex fixed bottom-5 right-5 z-40 items-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-3 rounded-full shadow-2xl shadow-emerald-600/40 transition transform hover:scale-105 active:scale-95"
+    >
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+        <span class="text-sm font-extrabold">حجز واتساب: 0934540377</span>
+    </a>
+
+    <!-- Mobile Fixed Bottom Navigation Bar (App-like experience) -->
+    <nav aria-label="التنقل السريع" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+        <div class="grid grid-cols-5 h-16 items-center px-1">
+            <!-- Home / All -->
+            <button onclick="resetAndShowAll()" class="flex flex-col items-center justify-center gap-1 py-1 text-brand-700 active:scale-95 transition">
+                <i class="fa-solid fa-house text-lg"></i>
+                <span class="text-[10px] font-bold">الرئيسية</span>
+            </button>
+            <!-- Student Studios -->
+            <button onclick="setNavFilter('studio'); window.scrollTo({top: 320, behavior: 'smooth'});" class="flex flex-col items-center justify-center gap-1 py-1 text-slate-600 hover:text-indigo-600 active:scale-95 transition">
+                <i class="fa-solid fa-graduation-cap text-lg"></i>
+                <span class="text-[10px] font-bold">غرف طلاب</span>
+            </button>
+            <!-- Center Add Button -->
+            <button onclick="openAddModal()" class="flex flex-col items-center justify-center -mt-4 active:scale-95 transition">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-700 to-brand-500 text-white flex items-center justify-center shadow-lg shadow-brand-700/30 border-4 border-white">
+                    <i class="fa-solid fa-plus text-xl"></i>
+                </div>
+                <span class="text-[10px] font-bold text-slate-700 mt-0.5">إضافة</span>
+            </button>
+            <!-- Favorites -->
+            <button onclick="setNavFilter('favorites'); window.scrollTo({top: 320, behavior: 'smooth'});" class="relative flex flex-col items-center justify-center gap-1 py-1 text-slate-600 hover:text-rose-500 active:scale-95 transition">
+                <i class="fa-solid fa-heart text-lg text-rose-500"></i>
+                <span id="bnav-fav-badge" class="absolute top-0.5 left-4 bg-rose-500 text-white text-[9px] font-black min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center">0</span>
+                <span class="text-[10px] font-bold">المفضلة</span>
+            </button>
+            <!-- WhatsApp -->
+            <a href="https://wa.me/963934540377?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D9%86%D8%B5%D8%A9%20%D8%AF%D8%A7%D8%B1%D9%83%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AD%D8%AC%D8%B2" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center gap-1 py-1 text-emerald-600 active:scale-95 transition">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span class="text-[10px] font-bold">واتساب</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- PWA Install Guide Modal (iOS & Android Fallback) -->
+    <div id="install-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="relative bg-white w-full max-w-md rounded-3xl shadow-2xl p-6 text-center">
+            <button onclick="closeInstallModal()" aria-label="إغلاق" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-brand-800 to-brand-600 text-white flex items-center justify-center text-3xl shadow-lg shadow-brand-700/30 mb-4">
+                <i class="fa-solid fa-house-chimney"></i>
+            </div>
+            <h3 class="text-xl font-black text-slate-900">تثبيت تطبيق دارك على جوالك</h3>
+            <p class="text-sm text-slate-500 mt-1 mb-5">احصل على وصول سريع للتطبيق من شاشتك الرئيسية مثل التطبيقات الأصلية.</p>
+
+            <div class="space-y-3 text-right text-sm">
+                <!-- Android / Chrome Instructions -->
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5">
+                    <div class="font-extrabold text-emerald-800 flex items-center gap-2 mb-1">
+                        <i class="fa-brands fa-android text-lg"></i>
+                        <span>لجوالات أندرويد (Chrome):</span>
+                    </div>
+                    <p class="text-xs text-slate-700 leading-relaxed">
+                        اضغط على أيقونة القائمة <b>(⋮)</b> في أعلى المتصفح، ثم اختر <b>"تثبيت التطبيق"</b> أو <b>"إضافة إلى الشاشة الرئيسية"</b>.
+                    </p>
+                </div>
+
+                <!-- iPhone / Safari Instructions -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+                    <div class="font-extrabold text-slate-800 flex items-center gap-2 mb-1">
+                        <i class="fa-brands fa-apple text-lg"></i>
+                        <span>لجوالات آيفون (Safari):</span>
+                    </div>
+                    <p class="text-xs text-slate-700 leading-relaxed">
+                        اضغط على زر <b>المشاركة</b> <i class="fa-solid fa-arrow-up-from-bracket text-blue-600 mx-0.5"></i> في أسفل الشاشة، ثم مرر لأسفل واختر <b>"إضافة إلى الشاشة الرئيسية" (Add to Home Screen)</b>.
+                    </p>
+                </div>
+            </div>
+
+            <button onclick="closeInstallModal()" class="mt-5 w-full py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold transition shadow-md">
+                حسناً، فهمت
+            </button>
+        </div>
+    </div>
+
+    <!-- Property Details Modal -->
+    <div id="details-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="relative bg-white w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl">
+            <button onclick="closeDetailsModal()" aria-label="إغلاق" class="absolute top-4 left-4 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-800 shadow-md flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div id="details-modal-content">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Property Modal -->
+    <div id="add-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="relative bg-white w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl p-6 sm:p-7">
+            <div class="flex items-center justify-between mb-5 pb-3 border-b border-slate-100">
+                <h3 class="text-lg sm:text-xl font-black text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-plus text-brand-700"></i>
+                    <span>إضافة عقار جديد للإيجار</span>
+                </h3>
+                <button onclick="closeAddModal()" aria-label="إغلاق" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="add-property-form" onsubmit="handleAddProperty(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1">عنوان الإعلان <span class="text-rose-500">*</span></label>
+                    <input type="text" id="new-title" required placeholder="مثال: شقة حديثة مفروشة في الفرقان" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-600 focus:bg-white outline-none text-sm font-semibold">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">المدينة <span class="text-rose-500">*</span></label>
+                        <select id="new-city" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-600 focus:bg-white outline-none text-sm font-semibold">
+                            <option value="حلب">حلب</option>
+                            <option value="دمشق">دمشق</option>
+                            <option value="الرقة">الرقة</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">الحي / المنطقة <span class="text-rose-500">*</span></label>
+                        <input type="text" id="new-neighborhood" required placeholder="مثال: الفرقان، المزة، الرميلة" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-600 focus:bg-white outline-none text-sm font-semibold">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">نوع العقار <span class="text-rose-500">*</span></label>
+                        <select id="new-type" onchange="toggleFormSpecs()" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-600 focus:bg-white outline-none text-sm font-semibold">
+                            <option value="house">شقة / بيت</option>
+                            <option value="studio">غرفة طلاب / عمل</option>
+                            <option value="shop">محل تجاري</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">الإيجار الشهري ($) <span class="text-rose-500">*</span></label>
+                        <input type="number" id="new-price" required min="10" placeholder="150" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-600 focus:bg-white outline-none text-sm font-semibold">
+                        <span class="block text-[11px] text-amber-700 font-semibold mt-1">مجموع الشهرين سيُحسب تلقائياً (×2)</span>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">المساحة (م²) <span class="text-rose-500">*</span></label>
+                        <input type="number" id="new-area" required min="10" placeholder="80" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-600 focus:bg-white outline-none text-sm font-semibold">
+                    </div>
+                </div>
+
+                <!-- Specs for House / Studio -->
+                <div id="specs-residential" class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">عدد الغرف</label>
+                        <input type="number" id="new-beds" min="1" value="1" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-600 focus:bg-white outline-none text-sm font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">عدد الحمامات</label>
+                        <input type="number" id="new-baths" min="1" value="1" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-600 focus:bg-white outline-none text-sm font-semibold">
+                    </div>
+                </div>
+
+                <!-- Specs for Shop -->
+                <div id="specs-shop" class="hidden grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">الواجهة</label>
+                        <input type="text" id="new-frontage" placeholder="واجهة زجاجية 4 متر" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-600 focus:bg-white outline-none text-sm font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">الطابق</label>
+                        <input type="text" id="new-floor" value="طابق أرضي" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-600 focus:bg-white outline-none text-sm font-semibold">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1">المميزات (افصل بفاصلة)</label>
+                    <input type="text" id="new-features" placeholder="مفروشة، طاقة شمسية، إنترنت، قريبة من الجامعة" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-600 focus:bg-white outline-none text-sm font-semibold">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1">الوصف الكامل <span class="text-rose-500">*</span></label>
+                    <textarea id="new-desc" rows="3" required placeholder="اكتب تفاصيل العقار وموقعه..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-600 focus:bg-white outline-none text-sm font-semibold resize-none"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">اسم المعلن</label>
+                        <input type="text" id="new-owner" value="إدارة دارك للحجز" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-600 focus:bg-white outline-none text-sm font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">رقم التواصل</label>
+                        <input type="text" id="new-phone" value="0934540377" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-600 focus:bg-white outline-none text-sm font-semibold" dir="ltr">
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 pt-2">
+                    <button type="submit" class="flex-1 bg-brand-700 hover:bg-brand-800 text-white py-3 rounded-xl text-sm font-bold transition shadow-md">
+                        نشر العقار وحفظه
+                    </button>
+                    <button type="button" onclick="closeAddModal()" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">
+                        إلغاء
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl text-sm font-bold">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-message">تم الحفظ بنجاح</span>
+    </div>
+
+    <!-- Application Script -->
+    <script>
+        // --- Configuration ---
+        const STORAGE_KEY = 'darak_syria_pwa_v4';
+        const FAV_STORAGE_KEY = 'darak_favorites_pwa_v4';
+        const BOOKING_PHONE = '0934540377';
+        const BOOKING_WHATSAPP_INTL = '963934540377';
+        const USD_TO_SYP_RATE = 14500;
+
+        // --- App State ---
+        let listings = [];
+        let favorites = [];
+        let currentCurrency = 'USD'; // 'USD' or 'SYP'
+        let paymentMonths = 2; // 2 = الدفع لشهرين مقدماً، 1 = عرض شهري
+        let currentNavMode = 'all'; // 'all', 'house', 'studio', 'shop', 'favorites'
+        let deferredInstallPrompt = null; // Stores beforeinstallprompt event for Android/Chrome
+
+        // --- PWA Dynamic Manifest & Icon Setup ---
+        function setupPWA() {
+            const svgIcon = `
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                    <defs>
+                        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#0f766e"/>
+                            <stop offset="100%" stop-color="#064e3b"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+                    <path d="M256 120L106 248h46v144h76v-96h56v96h76V248h46L256 120z" fill="#ffffff"/>
+                </svg>
+            `.trim();
+            const iconDataUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+
+            const appleIconLink = document.getElementById('pwa-apple-icon');
+            const faviconLink = document.getElementById('pwa-favicon');
+            if (appleIconLink) appleIconLink.href = iconDataUri;
+            if (faviconLink) faviconLink.href = iconDataUri;
+
+            const manifest = {
+                name: 'دارك - عقارات سوريا',
+                short_name: 'دارك',
+                description: 'منصة إيجار البيوت والشقق والمحلات التجارية وغرف الطلاب في حلب ودمشق والرقة',
+                start_url: '.',
+                display: 'standalone',
+                background_color: '#f8fafc',
+                theme_color: '#0f766e',
+                dir: 'rtl',
+                lang: 'ar',
+                icons: [
+                    { src: iconDataUri, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+                    { src: iconDataUri, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+                ]
+            };
+
+            try {
+                const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+                const manifestUrl = URL.createObjectURL(manifestBlob);
+                const manifestLink = document.getElementById('pwa-manifest-link');
+                if (manifestLink) manifestLink.href = manifestUrl;
+            } catch (e) {
+                // Fallback data URL if Blob URL is restricted
+                const manifestDataUri = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+                const manifestLink = document.getElementById('pwa-manifest-link');
+                if (manifestLink) manifestLink.href = manifestDataUri;
+            }
+        }
+
+        // Capture native install prompt (Chrome / Android / Edge)
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            showToast('تم تثبيت تطبيق دارك على جهازك بنجاح!');
+            const btn = document.getElementById('install-app-btn');
+            if (btn) btn.classList.add('hidden');
+        });
+
+        async function handleInstallClick() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const choice = await deferredInstallPrompt.userChoice;
+                if (choice.outcome === 'accepted') {
+                    showToast('جاري تثبيت التطبيق...');
+                }
+                deferredInstallPrompt = null;
+            } else {
+                // Show instructions modal for iOS Safari / browsers without prompt
+                openInstallModal();
+            }
+        }
+
+        function openInstallModal() {
+            const modal = document.getElementById('install-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeInstallModal() {
+            const modal = document.getElementById('install-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        // --- 27 Built-in Realistic Properties (12 Base + 15 Student/Work Studios) ---
+        const DEFAULT_LISTINGS = [
+            // === Aleppo Base (4) ===
+            {
+                id: 101,
+                title: "شقة عائلية فاخرة في الفرقان مع طاقة شمسية",
+                city: "حلب",
+                neighborhood: "الفرقان",
+                type: "house",
+                priceUSD: 320,
+                area: 145,
+                beds: 3,
+                baths: 2,
+                floor: "الطابق الثالث",
+                image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
+                description: "شقة عائلية واسعة ومجددة بالكامل في حي الفرقان الراقي بحلب، قريبة من جامعة حلب والأسواق. تضم ثلاث غرف نوم وصالة كبيرة مع منظومة طاقة شمسية ومصعد يعمل على الطاقة.",
+                features: ["طاقة شمسية", "مصعد", "تكييف", "إنترنت فايبر", "قريبة من الجامعة"],
+                owner: "إدارة دارك للحجز",
+                phone: "0934540377"
+            },
+            {
+                id: 102,
+                title: "بيت عائلي واسع ومريح في حي الموكامبو",
+                city: "حلب",
+                neighborhood: "الموكامبو",
+                type: "house",
+                priceUSD: 280,
+                area: 130,
+                beds: 2,
+                baths: 2,
+                floor: "الطابق الثاني",
+                image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80",
+                description: "بيت هادئ ومشمس في حي الموكامبو بإكساء ممتاز وإطلالة مفتوحة، مناسب للعائلات الصغيرة مع خدمات كاملة وتوفر مياه وكهرباء أمبيرات.",
+                features: ["إطلالة مفتوحة", "كهرباء أمبيرات", "مطبخ جاهز", "منطقة هادئة"],
+                owner: "إدارة دارك للحجز",
+                phone: "0934540377"
+            },
+            {
+                id: 103,
+                title: "محل تجاري بواجهة زجاجية في السريان الجديدة",
+                city: "حلب",
+                neighborhood: "السريان الجديدة",
+                type: "shop",
+                priceUSD: 260,
+                area: 48,
+                frontage: "واجهة زجاجية 5 متر",
+                floor: "طابق أرضي",
+                image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80",
+                description: "محل تجاري بموقع ممتاز على شارع حيوي في السريان الجديدة، مناسب للألبسة أو الصيدلية أو مكتب خدمات وشركات، جاهز للاستلام الفوري.",
+                features: ["واجهة سيكوريت", "موقع تجاري حيوي", "حمام ومغسلة", "طاقة إنارة"],
+                owner: "إدارة دارك للحجز",
+                phone: "0934540377"
+            },
+            {
+                id: 104,
+                title: "محل زاوية مجهز في الحمدانية على الشارع العام",
+                city: "حلب",
+                neighborhood: "الحمدانية",
+                type: "shop",
+                priceUSD: 210,
+                area: 55,
+                frontage: "واجهتين زاوية",
+                floor: "طابق أرضي",
+                image: "https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&w=800&q=80",
+                description: "محل زاوية واسع في الحمدانية قرب الدوار الرئيسي، يصلح لمطعم وجبات سريعة أو سوبر ماركت أو صالة عرض أجهزة إلكترونية.",
+                features: ["زاوية بواجهتين", "استلام فوري", "سدة تخزين", "حركة مشاة كثيفة"],
+                owner: "إدارة دارك للحجز",
+                phone: "0934540377"
+            },
+
+            // === Damascus Base (4) ===
+            {
+                id: 201,
+                title: "شقة مفروشة ديلوكس على أوتوستراد المزة",
+                city: "دمشق",
+                neighborhood: "المزة",
+                type: "house",
+                priceUSD: 480,
+                area: 140,
+                beds: 3,
+                baths: 2,
+                floor: "الطابق الرابع",
+                image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80",
+                description: "شقة راقية مفروشة بالكامل على أوتوستراد المزة بدمشق، مزودة بمنظومة طاقة شمسية وليثيوم 24 ساعة مع تكييف انفرتر ومصعد شغال.",
+                features: ["مفروشة بالكامل", "طاقة شمسية ليثيوم", "مصعد 24 ساعة", "إنترنت سريع"],
+                owner: "إدارة دارك للحجز",
+                phone: "0934540377"
+            },
+            {
+                id: 202,
+                title: "بيت عائلي راقي وهادئ في قلب أبو رمانة",
+                city: "دمشق",
+                neighborhood: "أبو رمانة",
+                type: "house",
+                priceUSD: 550,
+                area: 165,
+                beds: 3,
+                baths: 3,
+                floor: "الطابق الأول",
+                image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80",
+                description: "بيت فخم في أرقى أحياء دمشق (أبو رمانة)، تشطيب سوبر ديلوكس، تدفئة وتبريد مركزي، وشرفة مطلة على حديقة هادئة.",
+                features: ["تشطيب سوبر ديلوكس", "تدفئة وتبريد", "طاقة بديلة", "حراسة وموقف"],
+                owner: "إدارة دارك للحجز",
+                phone: "0934540377"
+            },
+            {
+                id: 203,
+                title: "محل تجاري فاخر في شارع الحمرا الرئيسي",
+                city: "دمشق",
+                neighborhood: "الحمرا",
+                type: "shop",
+                priceUSD: 600,
+                area: 60,
+                frontage: "واجهة زجاجية 6 متر",
+                floor: "طابق أرضي",
+                image: "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=800&q=80",
+                description: "محل مميز جداً في قلب السوق التجاري بشارع الحمرا، ديكور حديث وإضاءة عرض احترافية، مناسب للماركات والألبسة والعطور.",
+                features: ["قلب السوق التجاري", "ديكور حديث", "مكيف انفرتر", "واجهة عرض كبيرة"],
+                owner: "إدارة دارك للحجز",
+                phone: "0934540377"
+            },
+            {
+                id: 204,
+                title: "محل تجاري مجهز في منطقة البرامكة قرب الجامعات",
+                city: "دمشق",
+                neighborhood: "البرامكة",
+                type: "shop",
+                priceUSD: 320,
+                area: 42,
+                frontage: "واجهة 4 متر",
+                floor: "طابق أرضي",
+                image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80",
+                description: "محل عملي في البرامكة بموقع ممتاز قرب كليات جامعة دمشق، مثالي لمكتبة طباعة وقرطاسية أو كافيه صغير أو خدمات طلابية.",
+                features: ["قريب من الجامعات", "حركة طلاب عالية", "تجهيز كهربائي كامل", "استلام فوري"],
+                owner: "إدارة دارك للحجز",
+                phone: "0934540377"
+            },
+
+            // === Raqqa Base (4) ===
+            {
+                id: 301,
+                title: "شقة عائلية حديثة ومشمسة في حي الرميلة",
+                city: "الرقة",
+                neighborhood: "الرميلة",
+                type: "house",
+                priceUSD: 190,
+                area: 125,
+                beds: 2,
+                baths: 2,
+                floor: "الطابق الثاني",
+                image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80",
+                description: "شقة مرتبة وهادئة في حي الرميلة بالرقة، تشطيب حديث، أرضيات سيراميك، مع خزان مياه احتياطي وخط كهرباء اشتراك مستقر.",
+                features: ["كهرباء اشتراك", "خزان ماء مستقل", "تهوية ممتازة", "قريبة من الخدمات"],
+                owner: "إدارة دارك للحجز",
+                phone: "0934540377"
+            },
+            {
+                id: 302,
+                title: "بيت واسع مع حوش صغير في حي الأندلس",
+                city: "الرقة",
+                neighborhood: "حي الأندلس",
+                type: "house",
+                priceUSD: 230,
+                area: 150,
+                beds: 3,
+                baths: 2,
+                floor: "طابق أرضي",
+                image: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80",
+                description: "بيت عربي حديث ومريح مع حوش خاص في حي الأندلس الهادئ، مناسب للعائلات الكبيرة، قريب من المدارس والأسواق الرئيسية.",
+                features: ["حوش خاص", "طابق أرضي", "مناسب للعائلات", "قريب من المدارس"],
+                owner: "إدارة دارك للحجز",
+                phone: "0934540377"
+            },
+            {
+                id: 303,
+                title: "محل تجاري على الشارع العام في شارع المنصور",
+                city: "الرقة",
+                neighborhood: "شارع المنصور",
+                type: "shop",
+                priceUSD: 220,
+                area: 45,
+                frontage: "واجهة زجاجية 4.5 متر",
+                floor: "طابق أرضي",
+                image: "https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=800&q=80",
+                description: "محل تجاري بموقع حيوي جداً وسط شارع المنصور بالرقة، مناسب لمحل ألبسة أو موبايلات أو مواد غذائية مع كهرباء اشتراك.",
+                features: ["وسط المدينة", "واجهة زجاجية", "كهرباء اشتراك", "حركة تجارية نشطة"],
+                owner: "إدارة دارك للحجز",
+                phone: "0934540377"
+            },
+            {
+                id: 304,
+                title: "محل تجاري زاوية بواجهتين في حي المشلب",
+                city: "الرقة",
+                neighborhood: "المشلب",
+                type: "shop",
+                priceUSD: 175,
+                area: 50,
+                frontage: "واجهتين زاوية",
+                floor: "طابق أرضي",
+                image: "https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?auto=format&fit=crop&w=800&q=80",
+                description: "محل زاوية بسعر مناسب جداً في حي المشلب، ممتاز لمواد غذائية أو مركز خدمات أو ورشة صيانة إلكترونيات، جاهز للاستلام.",
+                features: ["زاوية بواجهتين", "استلام فوري", "إيجار ميسر", "حمام ومغسلة"],
+                owner: "إدارة دارك للحجز",
+                phone: "0934540377"
+            },
+
+            // === 15 Student / Work Studios (5 Aleppo, 5 Damascus, 5 Raqqa) ===
+            // Aleppo Studios (5)
+            {
+                id: 401,
+                title: "استوديو طلابي مفروش قرب كلية الهندسة (الفرقان)",
+                city: "حلب",
+                neighborhood: "الفرقان",
+                type: "studio",
+                priceUSD: 95,
+                area: 38,
+                beds: 1,
+                baths: 1,
+                floor: "الطابق الثاني",
+                image: "https://images.unsplash.com/photo-1536376072261-38c75010e6c9?auto=format&fit=crop&w=800&q=80",
+                description: "بيت صغير (غرفة واحدة) مخصص لطالب أو عمل هادئ في حي الفرقان على بعد 3 دقائق مشياً من جامعة حلب. مفروش بالكامل مع مطبخ صغير وحمام خاص ومكتب دراسة وإنترنت.",
+                features: ["مفروشة", "قريبة من الجامعة", "طاقة شمسية للإنارة", "إنترنت", "مكتب دراسة"],
+                owner: "إدارة دارك للحجز",
+                phone: "0934540377"
+            },
+            {
+                id: 402,
+                title: "غرفة مستقلة هادئة ومفروشة للعمل أو الدراسة",
+                city: "حلب",
+                neighborhood: "الموكامبو",
+                type: "studio",
+                priceUSD: 110,
+                area: 42,
+                beds: 1,
+                baths: 1,
+                floor: "الطابق الأول",
+                image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80",
+                description: "استوديو أنيق وهادئ جداً في حي الموكامبو، مناسب للعمل عن بعد (فريلانسر) أو طالب جامعي. إكساء حديث، مطبخ أوفيس، وحمام مستقل مع إنترنت مستقر.",
+                features: ["مفروشة", "طاقة شمسية", "إنترنت سريع", "تكييف", "هدوء تام"],
+                owner: "إدارة دارك للحجز",
+                phone: "0934540377"
+            },
+            {
+                id: 403,
+                title: "بيت صغير اقتصادي للطلاب مع شرفة صغيرة",
+                city: "حلب",
+                neighborhood: "الحمدانية",
+                type: "studio",
+                priceUSD: 75,
+                area: 35,
+                beds: 1,
+                baths: 1,
+                floor: "الطابق الثالث",
+                image: "https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=800&q=80",
+                description: "غرفة طلابية اقتصادية في الحمدانية قرب موقف الباصات، تضم سرير وخزانة، مطبخ صغير، وحمام خاص. مناسبة لطالب أو موظف أعزب.",
+                features: ["مفروشة", "سعر اقتصادي", "كهرباء أمبيرات", "إنترنت", "قريبة من المواصلات"],
+                owner: "إدارة دارك للحجز",
+                phone: "0934540377"
+            },
+            {
+                id: 404,
+                title: "استوديو مرتب ومضيء في منطقة حيوية ومركزية",
+                city: "حلب",
+                neighborhood: "السريان الجديدة",
+                type: "studio",
+                priceUSD: 100,
+                area: 40,
+                beds: 1,
+                baths: 1,
+                floor: "الطابق الثاني",
+                image: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80",
+                description: "غرفة سكن طلاب أو عمل في السريان الجديدة، قريبة من كافة الخدمات والمقاهي الدراسية. تهوية ممتازة، إضاءة طبيعية، ومطبخ أمريكي صغير.",
+                features: ["مفروشة", "قريبة من الجامعة", "إنترنت", "طاقة بديلة", "وسط المدينة"],
+                owner: "إدارة دارك للحجز",
+                phone: "0934540377"
+            },
+            {
+                id: 405,
+                title: "شقة استوديو ديلوكس لشخص واحد أو طالب",
+                city: "حلب",
+                neighborhood: "الشهباء",
+                type: "studio",
+                priceUSD: 120,
+                area: 45,
+                beds: 1,
+                baths: 1,
+                floor: "الطابق الرابع",
+                image: "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=800&q=80",
+                description: "استوديو راقٍ ومفروش بالكامل في حي الشهباء، مناسب لطلاب الدراسات العليا أو المهندسين. يحتوي على طاقة بديلة 24 ساعة، مصعد، وإنترنت سريع.",
+                features: ["مفروشة", "طاقة شمسية 24 ساعة", "مصعد", "إنترنت فايبر", "خصوصية عالية"],
+                owner: "إدارة دارك للحجز",
+                phone: "0934540377"
+            },
+
+            // Damascus Studios (5)
+            {
+                id: 406,
+                title: "غرفة طلابية مفروشة خطوتين عن كلية الطب والآداب",
+                city: "دمشق",
+                neighborhood: "البرامكة",
+                type: "studio",
+                priceUSD: 135,
+                area: 36,
+                beds: 1,
+                baths: 1,
+                floor: "الطابق الثاني",
+                image: "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=800&q=80",
+                description: "موقع مثالي للطلاب في قلب البرامكة، غرفة مستقلة مفروشة مع مطبخ صغير وحمام، سرير ومكتب دراسة وإنترنت مستقر، قريبة جداً من الكليات.",
+                features: ["مفروشة", "قريبة من الجامعة", "إنترنت", "طاقة للإنارة", "مكتب دراسة"],
+                owner: "إدارة دارك للحجز",
+                phone: "0934540377"
+            },
+            {
+                id: 407,
+                title: "استوديو عصري مع طاقة شمسية على أوتوستراد المزة",
+                city: "دمشق",
+                neighborhood: "المزة",
+                type: "studio",
+                priceUSD: 160,
+                area: 45,
+                beds: 1,
+                baths: 1,
+                floor: "الطابق الثالث",
+                image: "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=800&q=80",
+                description: "بيت صغير حديث في المزة (قرب الأوتوستراد)، مجهز بالكامل للسكن الطلابي أو العمل المكتبي الهادئ. يحتوي على طاقة شمسية وتكييف انفرتر وإنترنت.",
+                features: ["مفروشة", "طاقة شمسية", "تكييف انفرتر", "إنترنت سريع", "قريبة من المواصلات"],
+                owner: "إدارة دارك للحجز",
+                phone: "0934540377"
+            },
+            {
+                id: 408,
+                title: "غرفة عمل وسكن راقية في شارع هادئ",
+                city: "دمشق",
+                neighborhood: "أبو رمانة",
+                type: "studio",
+                priceUSD: 195,
+                area: 48,
+                beds: 1,
+                baths: 1,
+                floor: "الطابق الأول",
+                image: "https://images.unsplash.com/photo-1502672023488-70e25813eb80?auto=format&fit=crop&w=800&q=80",
+                description: "استوديو فاخر ومفروش في أبو رمانة، مناسب للمصممين أو المبرمجين أو طلاب الماجستير الباحثين عن بيئة راقية وهادئة مع خدمات متكاملة.",
+                features: ["مفروشة", "طاقة ليثيوم", "إنترنت سريع", "منطقة راقية", "تدفئة وتبريد"],
+                owner: "إدارة دارك للحجز",
+                phone: "0934540377"
+            },
+            {
+                id: 409,
+                title: "بيت صغير مستقل ومناسب لطلاب الجامعات",
+                city: "دمشق",
+                neighborhood: "ركن الدين",
+                type: "studio",
+                priceUSD: 115,
+                area: 38,
+                beds: 1,
+                baths: 1,
+                floor: "الطابق الثاني",
+                image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80",
+                description: "استوديو اقتصادي ومريح في ركن الدين، غرفة مشرقة ومفروشة مع مطبخ صغير وحمام، قريبة من الأسواق ووسائل النقل إلى وسط المدينة والجامعة.",
+                features: ["مفروشة", "سعر اقتصادي", "إنترنت", "قريبة من الجامعة", "طاقة بديلة"],
+                owner: "إدارة دارك للحجز",
+                phone: "0934540377"
+            },
+            {
+                id: 410,
+                title: "استوديو حديث مفروش بالكامل بسعر منافس",
+                city: "دمشق",
+                neighborhood: "جرمانا",
+                type: "studio",
+                priceUSD: 95,
+                area: 40,
+                beds: 1,
+                baths: 1,
+                floor: "الطابق الثالث",
+                image: "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=800&q=80",
+                description: "بيت صغير (غرفة وصالة مصغرة) في جرمانا قرب الساحة الرئيسية، مثالي للطلاب أو الموظفين. يضم مطبخاً مجهزاً وحماماً خاصاً مع طاقة بديلة ونت.",
+                features: ["مفروشة", "سعر منافس", "طاقة شمسية", "إنترنت", "استلام فوري"],
+                owner: "إدارة دارك للحجز",
+                phone: "0934540377"
+            },
+
+            // Raqqa Studios (5)
+            {
+                id: 411,
+                title: "غرفة سكن طالب أو عمل وسط شارع المنصور",
+                city: "الرقة",
+                neighborhood: "شارع المنصور",
+                type: "studio",
+                priceUSD: 80,
+                area: 36,
+                beds: 1,
+                baths: 1,
+                floor: "الطابق الأول",
+                image: "https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&w=800&q=80",
+                description: "استوديو عملي ومفروش في شارع المنصور الحيوي، قريب من كافة الأسواق والمواصلات. يتضمن غرفة مستقلة، مطبخ صغير، وحمام مع خط كهرباء اشتراك ونت.",
+                features: ["مفروشة", "كهرباء اشتراك", "إنترنت", "وسط المدينة", "سعر طلابي"],
+                owner: "إدارة دارك للحجز",
+                phone: "0934540377"
+            },
+            {
+                id: 412,
+                title: "استوديو طلابي مجهز قرب جامعة الفرات",
+                city: "الرقة",
+                neighborhood: "قرب جامعة الفرات",
+                type: "studio",
+                priceUSD: 70,
+                area: 34,
+                beds: 1,
+                baths: 1,
+                floor: "الطابق الأرضي",
+                image: "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=800&q=80",
+                description: "غرفة طلابية هادئة ومريحة على مسافة قريبة جداً من جامعة الفرات، تضم مكتباً للدراسة، مطبخاً صغيراً، وحماماً خاصاً بسعر اقتصادي جداً للطلاب.",
+                features: ["مفروشة", "قريبة من الجامعة", "مكتب دراسة", "إنترنت", "كهرباء اشتراك"],
+                owner: "إدارة دارك للحجز",
+                phone: "0934540377"
+            },
+            {
+                id: 413,
+                title: "بيت صغير هادئ ومكيف مناسب للعمل عن بعد",
+                city: "الرقة",
+                neighborhood: "الرميلة",
+                type: "studio",
+                priceUSD: 85,
+                area: 40,
+                beds: 1,
+                baths: 1,
+                floor: "الطابق الثاني",
+                image: "https://images.unsplash.com/photo-1560448075-bb485b067938?auto=format&fit=crop&w=800&q=80",
+                description: "استوديو نظيف ومجدد في حي الرميلة، يتميز بالهدوء والخصوصية العالية، مناسب لشخص يعمل على الحاسوب أو طالب يبحث عن سكن مريح ومكيف.",
+                features: ["مفروشة", "طاقة بديلة", "إنترنت سريع", "تكييف", "خصوصية عالية"],
+                owner: "إدارة دارك للحجز",
+                phone: "0934540377"
+            },
+            {
+                id: 414,
+                title: "غرفة مستقلة حديثة قريبة من الخدمات والمطاعم",
+                city: "الرقة",
+                neighborhood: "شارع النور",
+                type: "studio",
+                priceUSD: 90,
+                area: 38,
+                beds: 1,
+                baths: 1,
+                floor: "الطابق الثاني",
+                image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80",
+                description: "بيت صغير أنيق ومفروش في شارع النور بالرقة، تشطيب حديث، أرضيات سيراميك، مطبخ صغير وحمام مستقل مع خزان ماء احتياطي وإنترنت.",
+                features: ["مفروشة", "كهرباء اشتراك", "إنترنت", "تشطيب حديث", "خزان ماء مستقل"],
+                owner: "إدارة دارك للحجز",
+                phone: "0934540377"
+            },
+            {
+                id: 415,
+                title: "استوديو أنيق ومفروش في منطقة راقية وهادئة",
+                city: "الرقة",
+                neighborhood: "حي الأندلس",
+                type: "studio",
+                priceUSD: 95,
+                area: 42,
+                beds: 1,
+                baths: 1,
+                floor: "الطابق الأول",
+                image: "https://images.unsplash.com/photo-1519643381401-22c77e60520e?auto=format&fit=crop&w=800&q=80",
+                description: "استوديو مميز في حي الأندلس الهادئ، مفروش بالكامل وجاهز للسكن الفوري، مناسب لطلاب الجامعات أو المهندسين أو العمل المستقل.",
+                features: ["مفروشة", "طاقة شمسية", "إنترنت", "منطقة هادئة", "استلام فوري"],
+                owner: "إدارة دارك للحجز",
+                phone: "0934540377"
+            }
+        ];
+
+        // --- Initialization ---
+        function initApp() {
+            try {
+                const savedListings = localStorage.getItem(STORAGE_KEY);
+                if (savedListings) {
+                    const parsed = JSON.parse(savedListings);
+                    listings = Array.isArray(parsed) && parsed.length >= 27 ? parsed : [...DEFAULT_LISTINGS];
+                } else {
+                    listings = [...DEFAULT_LISTINGS];
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(listings));
+                }
+            } catch (err) {
+                listings = [...DEFAULT_LISTINGS];
+            }
+
+            try {
+                const savedFavs = localStorage.getItem(FAV_STORAGE_KEY);
+                favorites = savedFavs ? JSON.parse(savedFavs) : [];
+                if (!Array.isArray(favorites)) favorites = [];
+            } catch (err) {
+                favorites = [];
+            }
+
+            updateStats();
+            updateFavBadges();
+            applyFilters();
+        }
+
+        // --- Helpers ---
+        function getPeriodAmount(usdAmount) {
+            return Number(usdAmount) * paymentMonths;
+        }
+
+        function getPeriodLabel() {
+            return paymentMonths === 2 ? 'لشهرين' : 'شهرياً';
+        }
+
+        function formatPrice(usdAmount) {
+            const totalUSD = getPeriodAmount(usdAmount);
+            if (currentCurrency === 'SYP') {
+                const syp = Math.round(totalUSD * USD_TO_SYP_RATE);
+                return syp.toLocaleString('en-US') + ` ل.س / ${getPeriodLabel()}`;
+            }
+            return '$' + totalUSD.toLocaleString('en-US') + ` / ${getPeriodLabel()}`;
+        }
+
+        function formatPriceShort(usdAmount) {
+            const totalUSD = getPeriodAmount(usdAmount);
+            if (currentCurrency === 'SYP') {
+                return Math.round(totalUSD * USD_TO_SYP_RATE).toLocaleString('en-US') + ' ل.س';
+            }
+            return '$' + totalUSD.toLocaleString('en-US');
+        }
+
+        function togglePaymentPeriod() {
+            paymentMonths = paymentMonths === 2 ? 1 : 2;
+            const label = document.getElementById('period-label');
+            if (label) {
+                label.textContent = paymentMonths === 2 ? 'دفع شهرين' : 'شهري';
+            }
+            showToast(paymentMonths === 2 ? 'تم تفعيل نظام الدفع لشهرين' : 'تم التبديل إلى عرض الشهر الواحد');
+            applyFilters();
+        }
+
+        function getTypeLabel(type) {
+            if (type === 'shop') return 'محل تجاري';
+            if (type === 'studio') return 'غرفة طلاب / عمل';
+            return 'شقة / بيت';
+        }
+
+        function getFallbackImage(type) {
+            if (type === 'shop') return 'https://placehold.co/800x500/d97706/ffffff?text=محل+تجاري';
+            if (type === 'studio') return 'https://placehold.co/800x500/4f46e5/ffffff?text=غرفة+طلاب+وعمل';
+            return 'https://placehold.co/800x500/047857/ffffff?text=بيت+للإيجار';
+        }
+
+        function buildWhatsAppLink(item) {
+            const typeText = getTypeLabel(item.type);
+            const twoMonthsUSD = Number(item.priceUSD) * 2;
+            const twoMonthsSYP = Math.round(twoMonthsUSD * USD_TO_SYP_RATE).toLocaleString('en-US');
+            const priceSummary = currentCurrency === 'SYP'
+                ? `${twoMonthsSYP} ل.س (دفعة شهرين)`
+                : `$${twoMonthsUSD.toLocaleString('en-US')} (دفعة شهرين)`;
+            const msg = `مرحباً منصة دارك، أرغب في حجز العقار التالي (الدفع لشهرين):\n• ${item.title}\n• النوع: ${typeText}\n• المدينة: ${item.city} - ${item.neighborhood}\n• المبلغ المطلوب لشهرين: ${priceSummary}`;
+            return `https://wa.me/${BOOKING_WHATSAPP_INTL}?text=${encodeURIComponent(msg)}`;
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            if (!toast || !msgEl) return;
+            msgEl.textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        function updateStats() {
+            const aleppoCount = listings.filter(i => i.city === 'حلب').length;
+            const damascusCount = listings.filter(i => i.city === 'دمشق').length;
+            const raqqaCount = listings.filter(i => i.city === 'الرقة').length;
+            const aleppoEl = document.getElementById('stat-aleppo');
+            const damascusEl = document.getElementById('stat-damascus');
+            const raqqaEl = document.getElementById('stat-raqqa');
+            if (aleppoEl) aleppoEl.textContent = aleppoCount;
+            if (damascusEl) damascusEl.textContent = damascusCount;
+            if (raqqaEl) raqqaEl.textContent = raqqaCount;
+            const navAll = document.getElementById('nav-all');
+            if (navAll) navAll.textContent = `الكل (${listings.length})`;
+        }
+
+        function updateFavBadges() {
+            const count = favorites.length;
+            const b1 = document.getElementById('fav-count-badge');
+            const b2 = document.getElementById('mfav-count-badge');
+            const b3 = document.getElementById('bnav-fav-badge');
+            if (b1) b1.textContent = count;
+            if (b2) b2.textContent = count;
+            if (b3) {
+                b3.textContent = count;
+                b3.style.display = count > 0 ? 'flex' : 'none';
+            }
+        }
+
+        // --- Currency Toggle ---
+        function toggleCurrency() {
+            currentCurrency = currentCurrency === 'USD' ? 'SYP' : 'USD';
+            const label = document.getElementById('currency-label');
+            if (label) {
+                label.textContent = currentCurrency === 'USD' ? 'USD ($)' : 'SYP (ل.س)';
+            }
+            applyFilters();
+        }
+
+        // --- Navigation & Filtering ---
+        function setNavFilter(mode) {
+            currentNavMode = mode;
+
+            // Update desktop buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.className = 'nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-brand-800 transition flex items-center gap-1.5';
+            });
+            const activeDesk = document.getElementById(`nav-${mode}`);
+            if (activeDesk) {
+                if (mode === 'favorites') {
+                    activeDesk.className = 'nav-btn px-3.5 py-2 rounded-xl text-sm font-bold text-rose-600 bg-rose-50 transition flex items-center gap-1.5';
+                } else if (mode === 'studio') {
+                    activeDesk.className = 'nav-btn px-3.5 py-2 rounded-xl text-sm font-bold text-indigo-700 bg-indigo-50 transition flex items-center gap-1.5';
+                } else if (mode === 'shop') {
+                    activeDesk.className = 'nav-btn px-3.5 py-2 rounded-xl text-sm font-bold text-amber-700 bg-amber-50 transition flex items-center gap-1.5';
+                } else {
+                    activeDesk.className = 'nav-btn px-3.5 py-2 rounded-xl text-sm font-bold text-brand-800 bg-brand-50 transition flex items-center gap-1.5';
+                }
+            }
+
+            // Update mobile buttons
+            document.querySelectorAll('.mnav-btn').forEach(btn => {
+                btn.className = 'mnav-btn shrink-0 py-1.5 px-3 rounded-lg text-xs font-semibold text-slate-600 bg-slate-50 flex items-center gap-1';
+            });
+            const activeMob = document.getElementById(`mnav-${mode}`);
+            if (activeMob) {
+                if (mode === 'favorites') {
+                    activeMob.className = 'mnav-btn shrink-0 py-1.5 px-3 rounded-lg text-xs font-bold text-rose-600 bg-rose-50 flex items-center gap-1';
+                } else if (mode === 'studio') {
+                    activeMob.className = 'mnav-btn shrink-0 py-1.5 px-3 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 flex items-center gap-1';
+                } else if (mode === 'shop') {
+                    activeMob.className = 'mnav-btn shrink-0 py-1.5 px-3 rounded-lg text-xs font-bold text-amber-700 bg-amber-50 flex items-center gap-1';
+                } else {
+                    activeMob.className = 'mnav-btn shrink-0 py-1.5 px-3 rounded-lg text-xs font-bold text-brand-800 bg-brand-50 flex items-center gap-1';
+                }
+            }
+
+            const typeSelect = document.getElementById('type-filter');
+            if (typeSelect) {
+                typeSelect.value = (mode === 'house' || mode === 'studio' || mode === 'shop') ? mode : 'all';
+            }
+
+            const titleEl = document.getElementById('section-title');
+            if (titleEl) {
+                const titles = {
+                    all: 'أحدث العقارات المتاحة للإيجار',
+                    house: 'شقق وبيوت عائلية للإيجار',
+                    studio: 'غرف طلاب / عمل (استوديو) للإيجار',
+                    shop: 'محلات تجارية للإيجار',
+                    favorites: 'قائمة العقارات المفضلة لديك'
+                };
+                titleEl.textContent = titles[mode] || titles.all;
+            }
+
+            applyFilters();
+        }
+
+        function syncNavFromSelect() {
+            const val = document.getElementById('type-filter').value;
+            currentNavMode = val;
+            setNavFilter(val);
+        }
+
+        function resetFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('city-filter').value = 'all';
+            document.getElementById('type-filter').value = 'all';
+            setNavFilter('all');
+        }
+
+        function resetAndShowAll() {
+            resetFilters();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function applyFilters() {
+            const query = (document.getElementById('search-input').value || '').trim().toLowerCase();
+            const city = document.getElementById('city-filter').value;
+            const type = document.getElementById('type-filter').value;
+
+            const filtered = listings.filter(item => {
+                if (currentNavMode === 'favorites' && !favorites.includes(item.id)) return false;
+                if (city !== 'all' && item.city !== city) return false;
+                if (currentNavMode !== 'favorites' && type !== 'all' && item.type !== type) return false;
+
+                if (query) {
+                    const haystack = [
+                        item.title,
+                        item.city,
+                        item.neighborhood,
+                        item.description,
+                        getTypeLabel(item.type),
+                        ...(item.features || [])
+                    ].join(' ').toLowerCase();
+                    if (!haystack.includes(query)) return false;
+                }
+                return true;
+            });
+
+            // Show/hide reset button
+            const resetBtn = document.getElementById('reset-filters-btn');
+            if (resetBtn) {
+                const isFiltered = query !== '' || city !== 'all' || type !== 'all' || currentNavMode === 'favorites';
+                if (isFiltered) {
+                    resetBtn.classList.remove('hidden');
+                    resetBtn.classList.add('inline-flex');
+                } else {
+                    resetBtn.classList.add('hidden');
+                    resetBtn.classList.remove('inline-flex');
+                }
+            }
+
+            renderListings(filtered);
+        }
+
+        // --- Rendering ---
+        function renderListings(items) {
+            const grid = document.getElementById('listings-grid');
+            const emptyState = document.getElementById('empty-state');
+            const countEl = document.getElementById('results-count');
+
+            if (!grid) return;
+
+            if (countEl) {
+                countEl.textContent = `تم العثور على ${items.length} عقار`;
+            }
+
+            if (!items || items.length === 0) {
+                grid.innerHTML = '';
+                if (emptyState) emptyState.classList.remove('hidden');
+                return;
+            }
+
+            if (emptyState) emptyState.classList.add('hidden');
+            grid.innerHTML = items.map(item => {
+                const isFav = favorites.includes(item.id);
+                const isShop = item.type === 'shop';
+                const isStudio = item.type === 'studio';
+                const waUrl = buildWhatsAppLink(item);
+
+                const badgeClass = isShop
+                    ? 'bg-amber-600'
+                    : isStudio
+                        ? 'bg-indigo-600'
+                        : 'bg-brand-700';
+
+                const badgeIcon = isShop
+                    ? 'fa-store'
+                    : isStudio
+                        ? 'fa-graduation-cap'
+                        : 'fa-house';
+
+                const specsHtml = isShop
+                    ? `
+                        <span class="inline-flex items-center gap-1"><i class="fa-solid fa-ruler-combined text-slate-400"></i>${item.area} م²</span>
+                        <span class="inline-flex items-center gap-1"><i class="fa-solid fa-door-open text-slate-400"></i>${item.frontage || 'واجهة تجارية'}</span>
+                    `
+                    : `
+                        <span class="inline-flex items-center gap-1"><i class="fa-solid fa-ruler-combined text-slate-400"></i>${item.area} م²</span>
+                        <span class="inline-flex items-center gap-1"><i class="fa-solid fa-bed text-slate-400"></i>${item.beds} ${item.beds === 1 ? 'غرفة' : 'غرف'}</span>
+                        <span class="inline-flex items-center gap-1"><i class="fa-solid fa-bath text-slate-400"></i>${item.baths} حمام</span>
+                    `;
+
+                return `
+                    <article class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col">
+                        <!-- Image Header -->
+                        <div class="relative h-52 bg-slate-200 overflow-hidden cursor-pointer" onclick="openDetailsModal(${item.id})">
+                            <img
+                                src="${item.image}"
+                                alt="${item.title}"
+                                loading="lazy"
+                                onerror="this.onerror=null; this.src='${getFallbackImage(item.type)}';"
+                                class="w-full h-full object-cover hover:scale-105 transition duration-500"
+                            >
+                            <!-- Type Badge -->
+                            <span class="absolute top-3 right-3 ${badgeClass} text-white text-xs font-bold px-2.5 py-1 rounded-xl shadow-md flex items-center gap-1.5">
+                                <i class="fa-solid ${badgeIcon}"></i>
+                                ${getTypeLabel(item.type)}
+                            </span>
+                            <!-- Favorite Button -->
+                            <button
+                                onclick="event.stopPropagation(); toggleFavorite(${item.id});"
+                                aria-label="حفظ في المفضلة"
+                                class="absolute top-3 left-3 w-9 h-9 rounded-full bg-white/90 hover:bg-white shadow-md flex items-center justify-center transition ${isFav ? 'text-rose-500' : 'text-slate-500 hover:text-rose-500'}"
+                            >
+                                <i class="${isFav ? 'fa-solid' : 'fa-regular'} fa-heart text-base"></i>
+                            </button>
+                            <!-- Price Overlay -->
+                            <div class="absolute bottom-3 right-3 bg-slate-900/85 backdrop-blur-sm text-white px-3 py-1 rounded-xl text-xs font-extrabold shadow">
+                                ${formatPrice(item.priceUSD)}
+                            </div>
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="p-4 sm:p-5 flex-1 flex flex-col">
+                            <div class="flex items-center gap-1.5 text-xs font-bold text-brand-700 mb-1.5">
+                                <i class="fa-solid fa-location-dot text-rose-500"></i>
+                                <span>${item.city} — ${item.neighborhood}</span>
+                            </div>
+
+                            <h3 onclick="openDetailsModal(${item.id})" class="text-base font-extrabold text-slate-900 leading-snug line-clamp-2 cursor-pointer hover:text-brand-700 transition">
+                                ${item.title}
+                            </h3>
+
+                            <!-- Specs Row -->
+                            <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-3 text-xs font-bold text-slate-600">
+                                ${specsHtml}
+                            </div>
+
+                            <!-- Feature Chips (max 3) -->
+                            <div class="mt-3 flex flex-wrap gap-1.5">
+                                ${(item.features || []).slice(0, 3).map(f => `
+                                    <span class="bg-slate-100 text-slate-600 text-[11px] font-semibold px-2.5 py-0.5 rounded-lg">${f}</span>
+                                `).join('')}
+                            </div>
+
+                            <!-- Actions -->
+                            <div class="mt-auto pt-4 flex items-center gap-2">
+                                <button onclick="openDetailsModal(${item.id})" class="flex-1 py-2.5 px-3 rounded-xl bg-brand-50 hover:bg-brand-700 text-brand-800 hover:text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+                                    <span>التفاصيل</span>
+                                    <i class="fa-solid fa-arrow-left text-[11px]"></i>
+                                </button>
+                                <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm">
+                                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                                    <span>حجز واتساب</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // --- Favorites ---
+        function toggleFavorite(id) {
+            const idx = favorites.indexOf(id);
+            if (idx > -1) {
+                favorites.splice(idx, 1);
+                showToast('تمت الإزالة من المفضلة');
+            } else {
+                favorites.push(id);
+                showToast('تمت الإضافة إلى المفضلة');
+            }
+            try {
+                localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(favorites));
+            } catch (e) {}
+            updateFavBadges();
+            applyFilters();
+        }
+
+        // --- Details Modal ---
+        function openDetailsModal(id) {
+            const item = listings.find(l => l.id === id);
+            if (!item) return;
+
+            const isFav = favorites.includes(item.id);
+            const isShop = item.type === 'shop';
+            const isStudio = item.type === 'studio';
+            const waUrl = buildWhatsAppLink(item);
+            const badgeClass = isShop ? 'bg-amber-600' : isStudio ? 'bg-indigo-600' : 'bg-brand-700';
+
+            const content = `
+                <div class="relative h-64 sm:h-72 bg-slate-200 overflow-hidden rounded-t-3xl">
+                    <img
+                        src="${item.image}"
+                        alt="${item.title}"
+                        onerror="this.onerror=null; this.src='${getFallbackImage(item.type)}';"
+                        class="w-full h-full object-cover"
+                    >
+                    <div class="absolute bottom-4 right-4 flex flex-wrap items-center gap-2">
+                        <span class="${badgeClass} text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-md">
+                            ${getTypeLabel(item.type)}
+                        </span>
+                        <span class="bg-white text-slate-900 text-xs font-bold px-3 py-1.5 rounded-xl shadow-md">
+                            <i class="fa-solid fa-location-dot text-rose-500 ml-1"></i>${item.city} - ${item.neighborhood}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="p-6 space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                        <h3 class="text-xl font-black text-slate-900 leading-snug">${item.title}</h3>
+                        <div class="shrink-0 bg-brand-50 text-brand-800 px-4 py-2 rounded-2xl border border-brand-100 text-center">
+                            <span class="block text-[11px] font-bold text-brand-600">${paymentMonths === 2 ? 'الدفع لشهرين' : 'الإيجار الشهري'}</span>
+                            <span class="text-lg font-black">${formatPriceShort(item.priceUSD)}</span>
+                            <span class="block text-[10px] font-semibold text-slate-500 mt-0.5">
+                                ${paymentMonths === 2 ? `($${Number(item.priceUSD).toLocaleString('en-US')} / شهر)` : `(لشهرين: $${(Number(item.priceUSD) * 2).toLocaleString('en-US')})`}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Quick Specs Grid -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        <div class="bg-slate-50 p-3 rounded-2xl text-center border border-slate-100">
+                            <i class="fa-solid fa-ruler-combined text-brand-700 mb-1"></i>
+                            <div class="text-xs text-slate-500 font-semibold">المساحة</div>
+                            <div class="text-sm font-black text-slate-800">${item.area} م²</div>
+                        </div>
+                        ${isShop ? `
+                            <div class="bg-slate-50 p-3 rounded-2xl text-center border border-slate-100">
+                                <i class="fa-solid fa-door-open text-amber-600 mb-1"></i>
+                                <div class="text-xs text-slate-500 font-semibold">الواجهة</div>
+                                <div class="text-sm font-black text-slate-800">${item.frontage || 'تجارية'}</div>
+                            </div>
+                        ` : `
+                            <div class="bg-slate-50 p-3 rounded-2xl text-center border border-slate-100">
+                                <i class="fa-solid fa-bed text-brand-700 mb-1"></i>
+                                <div class="text-xs text-slate-500 font-semibold">الغرف</div>
+                                <div class="text-sm font-black text-slate-800">${item.beds} ${item.beds === 1 ? 'غرفة' : 'غرف'}</div>
+                            </div>
+                        `}
+                        <div class="bg-slate-50 p-3 rounded-2xl text-center border border-slate-100">
+                            <i class="fa-solid fa-building text-brand-700 mb-1"></i>
+                            <div class="text-xs text-slate-500 font-semibold">الطابق</div>
+                            <div class="text-sm font-black text-slate-800">${item.floor || 'مناسب'}</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="text-sm font-extrabold text-slate-800 mb-1.5">الوصف</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">${item.description}</p>
+                    </div>
+
+                    <div>
+                        <h4 class="text-sm font-extrabold text-slate-800 mb-2">المميزات</h4>
+                        <div class="flex flex-wrap gap-2">
+                            ${(item.features || []).map(f => `
+                                <span class="inline-flex items-center gap-1.5 bg-brand-50 text-brand-800 text-xs font-bold px-3 py-1.5 rounded-xl border border-brand-100">
+                                    <i class="fa-solid fa-check text-brand-600"></i>${f}
+                                </span>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Contact & Booking Actions -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-4 border-t border-slate-100">
+                        <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white py-3 px-4 rounded-xl text-sm font-extrabold flex items-center justify-center gap-2 shadow-md transition">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>حجز عبر واتساب (${BOOKING_PHONE})</span>
+                        </a>
+                        <a href="tel:${BOOKING_PHONE}" class="sm:w-auto bg-brand-700 hover:bg-brand-800 text-white py-3 px-4 rounded-xl text-sm font-bold flex items-center justify-center gap-2 shadow-md transition">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>اتصال</span>
+                        </a>
+                        <button onclick="toggleFavorite(${item.id}); openDetailsModal(${item.id});" class="py-3 px-4 rounded-xl border border-slate-200 hover:bg-rose-50 text-sm font-bold flex items-center justify-center gap-2 transition ${isFav ? 'text-rose-600 bg-rose-50 border-rose-200' : 'text-slate-700'}">
+                            <i class="${isFav ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('details-modal-content').innerHTML = content;
+            const modal = document.getElementById('details-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeDetailsModal() {
+            const modal = document.getElementById('details-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        // --- Add Property Modal ---
+        function openAddModal() {
+            const modal = document.getElementById('add-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeAddModal() {
+            const modal = document.getElementById('add-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        function toggleFormSpecs() {
+            const type = document.getElementById('new-type').value;
+            const res = document.getElementById('specs-residential');
+            const shop = document.getElementById('specs-shop');
+            if (type === 'shop') {
+                res.classList.add('hidden');
+                shop.classList.remove('hidden');
+                shop.classList.add('grid');
+            } else {
+                res.classList.remove('hidden');
+                shop.classList.add('hidden');
+                shop.classList.remove('grid');
+            }
+        }
+
+        function handleAddProperty(event) {
+            event.preventDefault();
+
+            const type = document.getElementById('new-type').value;
+            const featuresRaw = document.getElementById('new-features').value.trim();
+            const featuresArr = featuresRaw
+                ? featuresRaw.split(/[،,]/).map(s => s.trim()).filter(Boolean)
+                : ['موقع جيد', 'استلام فوري'];
+
+            const newItem = {
+                id: Date.now(),
+                title: document.getElementById('new-title').value.trim(),
+                city: document.getElementById('new-city').value,
+                neighborhood: document.getElementById('new-neighborhood').value.trim(),
+                type: type,
+                priceUSD: Number(document.getElementById('new-price').value),
+                area: Number(document.getElementById('new-area').value),
+                beds: type === 'shop' ? 0 : Number(document.getElementById('new-beds').value || 1),
+                baths: type === 'shop' ? 0 : Number(document.getElementById('new-baths').value || 1),
+                frontage: type === 'shop' ? (document.getElementById('new-frontage').value.trim() || 'واجهة تجارية') : '',
+                floor: type === 'shop' ? (document.getElementById('new-floor').value.trim() || 'طابق أرضي') : 'طابق مناسب',
+                image: type === 'shop'
+                    ? 'https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&w=800&q=80'
+                    : type === 'studio'
+                        ? 'https://images.unsplash.com/photo-1536376072261-38c75010e6c9?auto=format&fit=crop&w=800&q=80'
+                        : 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
+                description: document.getElementById('new-desc').value.trim(),
+                features: featuresArr,
+                owner: document.getElementById('new-owner').value.trim() || 'إدارة دارك للحجز',
+                phone: document.getElementById('new-phone').value.trim() || BOOKING_PHONE
+            };
+
+            listings.unshift(newItem);
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(listings));
+            } catch (e) {}
+
+            document.getElementById('add-property-form').reset();
+            toggleFormSpecs();
+            closeAddModal();
+            updateStats();
+            setNavFilter('all');
+            showToast('تمت إضافة العقار بنجاح إلى المنصة!');
+        }
+
+        // Close modals on backdrop click or Escape
+        document.getElementById('details-modal').addEventListener('click', function (e) {
+            if (e.target === this) closeDetailsModal();
+        });
+        document.getElementById('add-modal').addEventListener('click', function (e) {
+            if (e.target === this) closeAddModal();
+        });
+        document.getElementById('install-modal').addEventListener('click', function (e) {
+            if (e.target === this) closeInstallModal();
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeDetailsModal();
+                closeAddModal();
+                closeInstallModal();
+            }
+        });
+
+        // Start app & setup PWA when DOM is ready
+        document.addEventListener('DOMContentLoaded', () => {
+            setupPWA();
+            initApp();
+        });
+    </script>
+</body>
+</html>
